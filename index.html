@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biodata Cantika Aulia Aninditha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Javanese&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #ffebee 100%);
+            color: #4a4a4a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 2rem;
+        }
+        .header-bg {
+            background-image: url('https://placehold.co/1000x300/F48FB1/ffffff?text=Musim+Gugur+Sakura');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            z-index: 0;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .overlay {
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(5px);
+            padding: 2rem;
+        }
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+        }
+        .card {
+            background: #fff;
+            border-radius: 1.5rem;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        .javanese-text {
+            font-family: 'Noto Sans Javanese', sans-serif;
+        }
+        .language-button {
+            background-color: #f8c0d3;
+            color: #d81b60;
+            font-weight: 600;
+            border-radius: 9999px;
+            padding: 0.5rem 1rem;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .language-button:hover {
+            background-color: #f8bbd0;
+            transform: scale(1.05);
+        }
+        .language-button.active {
+            background-color: #d81b60;
+            color: #fff;
+        }
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-pink-50 min-h-screen flex items-center justify-center py-10">
+    <div id="bio-container" class="container">
+        <!-- Bagian Header -->
+        <header class="header-bg relative mb-10 text-center">
+            <div class="overlay">
+                <div class="flex flex-col md:flex-row items-center justify-center md:justify-start space-y-4 md:space-y-0 md:space-x-8">
+                    <img src="chantika.png" alt="Foto Cantika" class="avatar -mt-20 md:-mt-0">
+                    <div>
+                        <h1 id="full-name" class="text-3xl md:text-4xl font-bold text-pink-900 drop-shadow-md">Cantika Aulia Aninditha</h1>
+                        <p id="student-info" class="text-xl md:text-2xl text-pink-800 italic mt-2">Siswi SMK Ma'arif NU Tirto</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center md:justify-end mt-4 px-4">
+                <button onclick="changeLanguage('id')" class="language-button active mr-2">ID</button>
+                <button onclick="changeLanguage('en')" class="language-button mr-2">EN</button>
+                <button onclick="changeLanguage('jv')" class="language-button mr-2">JV</button>
+                <button onclick="changeLanguage('ar')" class="language-button mr-2">AR</button>
+                <button onclick="changeLanguage('jw')" class="language-button">JW</button>
+            </div>
+        </header>
+
+        <!-- Bagian Konten Utama -->
+        <main class="grid gap-8 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+
+            <!-- Biodata Diri -->
+            <section id="biodata-section" class="card">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Biodata Diri</h2>
+                <div id="biodata-content"></div>
+            </section>
+
+            <!-- Pendidikan -->
+            <section id="education-section" class="card">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Pendidikan</h2>
+                <ul id="education-list" class="list-disc list-inside space-y-2"></ul>
+            </section>
+
+            <!-- Keterampilan -->
+            <section id="skills-section" class="card">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Ketrampilan</h2>
+                <ul id="skills-list" class="list-disc list-inside space-y-2"></ul>
+            </section>
+
+            <!-- Riwayat Hidup / Pengalaman -->
+            <section id="experience-section" class="card lg:col-span-2">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Riwayat Hidup / Pengalaman</h2>
+                <ul id="experience-list" class="list-disc list-inside space-y-2"></ul>
+            </section>
+
+            <!-- Prestasi -->
+            <section id="achievement-section" class="card">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Prestasi</h2>
+                <ul id="achievement-list" class="list-disc list-inside space-y-2"></ul>
+            </section>
+
+            <!-- Statistik Kegiatan Sehari-hari (Doughnut Chart) -->
+            <section id="statistics-section" class="card lg:col-span-3">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Statistik Kegiatan Sehari-hari (Harian)</h2>
+                <div class="chart-container">
+                    <canvas id="dailyActivityChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Statistik Kegiatan Sehari-hari (Bar Chart) -->
+            <section id="weekly-stats-section" class="card lg:col-span-3">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Statistik Kegiatan Sehari-hari (Mingguan)</h2>
+                <div class="chart-container">
+                    <canvas id="weeklyActivityBarChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Hobi -->
+            <section id="hobby-section" class="card lg:col-span-1">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Hobi</h2>
+                <ul id="hobby-list" class="list-disc list-inside space-y-2 mb-4"></ul>
+                <div class="chart-container">
+                    <canvas id="hobbyChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Motto -->
+            <section id="motto-section" class="card">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Motto</h2>
+                <p id="motto-text" class="text-lg italic text-center"></p>
+            </section>
+
+            <!-- Minat -->
+            <section id="interest-section" class="card">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Minat</h2>
+                <ul id="interest-list" class="list-disc list-inside space-y-2"></ul>
+            </section>
+
+            <!-- Harapan Masa Depan & Cita-cita -->
+            <section id="future-section" class="card lg:col-span-2">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Harapan & Cita-cita</h2>
+                <p id="future-hope"></p>
+                <p id="ambition" class="mt-2"></p>
+            </section>
+
+            <!-- Tabel Data -->
+            <section id="data-table-section" class="card lg:col-span-3">
+                <h2 class="text-2xl font-semibold text-pink-700 mb-4 border-b-2 pb-2 border-pink-200">Tabel Data</h2>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full bg-white border border-gray-200 rounded-lg shadow-sm">
+                        <thead class="bg-pink-100">
+                            <tr>
+                                <th class="py-3 px-4 border-b text-left text-sm font-medium text-pink-700">Kategori</th>
+                                <th class="py-3 px-4 border-b text-left text-sm font-medium text-pink-700">Detail</th>
+                            </tr>
+                        </thead>
+                        <tbody id="data-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-10 text-center text-sm text-pink-600 italic">
+            <p id="footer-note"></p>
+            <p id="footer-signature" class="mt-1"></p>
+        </footer>
+    </div>
+
+    <script>
+        // Objek data untuk terjemahan dan konten
+        const translations = {
+            id: {
+                fullName: "Cantika Aulia Aninditha",
+                studentInfo: "Siswi SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "Biodata Diri",
+                    education: "Pendidikan",
+                    skills: "Ketrampilan",
+                    experience: "Riwayat Hidup / Pengalaman",
+                    achievement: "Prestasi",
+                    dailyStatistics: "Statistik Kegiatan Sehari-hari (Harian)",
+                    weeklyStatistics: "Statistik Kegiatan Sehari-hari (Mingguan)",
+                    hobby: "Hobi",
+                    motto: "Motto",
+                    interest: "Minat",
+                    future: "Harapan & Cita-cita",
+                    dataTable: "Tabel Data",
+                },
+                biodata: {
+                    name: "Nama",
+                    dob: "Tempat, tanggal lahir",
+                    address: "Alamat",
+                    gender: "Jenis Kelamin",
+                    religion: "Agama",
+                    nationality: "Kewarganegaraan",
+                    status: "Status",
+                    email: "Email",
+                    phone: "No Telpon",
+                    nameValue: "Cantika Aulia Aninditha",
+                    dobValue: "Pekalongan, 12 Agustus 2009",
+                    addressValue: " Desa Dadirejo,Gandu Lor RT 01 RW 05 , Tirto, Pekalongan",
+                    genderValue: "Perempuan",
+                    religionValue: "Islam",
+                    nationalityValue: "Indonesia",
+                    statusValue: "Pelajar",
+                    emailValue: "can*****@gmail.com",
+                    phoneValue: "0856********"
+                },
+                education: [
+                    "SDN 01 Dadirejo (2015-2021)",
+                    "SMPN 1 Tirto (2021-2024)",
+                    "SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "Memiliki kemampuan mendesain grafis dengan canva",
+                    "Memasak",
+                    "Install Debian"
+                ],
+                experience: [
+                    "Mengikuti Ekstrakulikuler tari",
+                    "Mengikuti studytour ke Bandung saat kelas 8",
+                    "Mengikuti ekstrakurikuler basket"
+                ],
+                achievement: [
+                    "Juara 1 Lomba Membaca UUD tingkat kecamatan",
+                    "Juara 2 Lomba Bercerita tingkat kabupaten Pekalongan",
+                    "Juara 2 Lomba khitobah tingkat kecamatan",
+                    "Juara 1 Lomba mewarnai gambar tingkat kecamatan",
+                    "Tergiat 1 Lomba pesta siaga tingkat kecamatan",
+                    "Juara harapan 3 Lomba Fashion show"
+                ],
+                hobby: [
+                    "Memasak",
+                    "Berenang",
+                    "Mendengar Musik",
+                    "Jalan - jalan"
+                ],
+                motto: "Jadilah versi terbaik dari dirimu sendiri",
+                interest: [
+                    "Minat di bidang desain grafis: editing gambar, poster, editing video",
+                    "Minat di bidang teknologi: tertarik mempelajari komputer, internet, dan jaringan"
+                ],
+                future: {
+                    hope: "Melanjutkan pendidikan ke perguruan tinggi.",
+                    ambition: "Cita-cita: Dokter."
+                },
+                dataTable: {
+                    title: "Tabel Data",
+                    headerCategory: "Kategori",
+                    headerDetail: "Detail",
+                    rows: {
+                        prestasi: "Prestasi",
+                        prestasiAkademik: "Peringkat 1 tingkat SD",
+                        prestasiNonAkademik: "Juara 1 Lomba Mewarnai gambar tingkat kecamatan, Juara 1 lomba khitobah tingkat kecamatan, Juara 2 lomba pidato tingkat kabupaten Pekalongan, Juara 1 lomba membaca UUD, Tergiat 1 lomba pesta siaga",
+                        jumlahPrestasi: "Jumlah Prestasi",
+                        akademikCount: "Akademik",
+                        nonAkademikCount: "Non-akademik",
+                        presentasiAkademik: "Presentasi Prestasi Akademik",
+                        dailyStatistics: "Statistik Kegiatan Sehari-hari (Per Minggu)",
+                        totalHours: "Total kegiatan per minggu",
+                        averageHours: "Rata-rata per hari",
+                        hobbyBreakdown: "Rincian Hobi",
+                        cooking: "Memasak",
+                        listening: "Mendengarkan Musik",
+                        swimming: "Berenang",
+                        traveling: "Jalan-jalan",
+                        hobbyMode: "Modus Hobi",
+                    },
+                    values: {
+                        prestasiAkademikValue: "Peringkat 1 tingkat SD",
+                        prestasiNonAkademikValue: "Juara 1 Lomba Mewarnai gambar tingkat kecamatan, juara 1 lomba khitobah tingkat kecamatan, juara 2 lomba pidato tingkat kabupaten Pekalongan, juara 1 lomba membaca UUD, Tergiat 1 lomba pesta siaga",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 jam",
+                        averageHoursValue: "20,43 jam",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "Mendengarkan Musik",
+                    }
+                },
+                footer: {
+                    note: "Ilmu adalah bekal terbaik untuk masa depan",
+                    signature: "–Cantika"
+                }
+            },
+            en: {
+                fullName: "Cantika Aulia Aninditha",
+                studentInfo: "Student of SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "Personal Data",
+                    education: "Education",
+                    skills: "Skills",
+                    experience: "Biography / Experience",
+                    achievement: "Achievements",
+                    dailyStatistics: "Daily Activity Statistics",
+                    weeklyStatistics: "Weekly Activity Statistics",
+                    hobby: "Hobbies",
+                    motto: "Motto",
+                    interest: "Interests",
+                    future: "Future Hopes & Ambitions",
+                    dataTable: "Data Table",
+                },
+                biodata: {
+                    name: "Name",
+                    dob: "Place, date of birth",
+                    address: "Address",
+                    gender: "Gender",
+                    religion: "Religion",
+                    nationality: "Nationality",
+                    status: "Status",
+                    email: "Email",
+                    phone: "Phone Number",
+                    nameValue: "Cantika Aulia Aninditha",
+                    dobValue: "Pekalongan, August 12, 2009",
+                    addressValue: "Dadirejo Village, Gandu Lor Hamlet, RT 01 RW 05, Tirto, Pekalongan",
+                    genderValue: "Female",
+                    religionValue: "Islam",
+                    nationalityValue: "Indonesia",
+                    statusValue: "Student",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "SDN 01 Dadirejo (2015-2021)",
+                    "SMPN 1 Tirto (2021-2024)",
+                    "SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "Capable of graphic design with Canva",
+                    "Cooking",
+                    "Debian Installation"
+                ],
+                experience: [
+                    "Participated in dance extracurriculars",
+                    "Joined a study tour to Bandung in 8th grade",
+                    "Participated in basketball extracurriculars"
+                ],
+                achievement: [
+                    "1st Place in the UUD Reading Competition at the sub-district level",
+                    "2nd Place in the Storytelling Competition at the Pekalongan district level",
+                    "2nd Place in the Khitobah Competition at the sub-district level",
+                    "1st Place in the Coloring Competition at the sub-district level",
+                    "Most active participant 1 in the Standby Party at the sub-district level",
+                    "Honorable Mention 3 in the Fashion show competition"
+                ],
+                hobby: [
+                    "Cooking",
+                    "Swimming",
+                    "Listening to Music",
+                    "Traveling"
+                ],
+                motto: "Be the best version of yourself",
+                interest: [
+                    "Interest in graphic design: image editing, posters, video editing",
+                    "Interest in technology: interested in learning about computers, the internet, and networks"
+                ],
+                future: {
+                    hope: "Continuing education to a university.",
+                    ambition: "Ambition: Doctor."
+                },
+                dataTable: {
+                    title: "Data Table",
+                    headerCategory: "Category",
+                    headerDetail: "Detail",
+                    rows: {
+                        prestasi: "Achievement",
+                        prestasiAkademik: "Academic Achievement",
+                        prestasiNonAkademik: "Non-Academic Achievement",
+                        jumlahPrestasi: "Total Achievements",
+                        akademikCount: "Academic",
+                        nonAkademikCount: "Non-academic",
+                        presentasiAkademik: "Academic Achievement Percentage",
+                        dailyStatistics: "Daily Activities Statistics (Per Week)",
+                        totalHours: "Total weekly activities",
+                        averageHours: "Average daily hours",
+                        hobbyBreakdown: "Hobby Breakdown",
+                        cooking: "Cooking",
+                        listening: "Listening to Music",
+                        swimming: "Swimming",
+                        traveling: "Traveling",
+                        hobbyMode: "Hobby Mode",
+                    },
+                    values: {
+                        prestasiAkademikValue: "1st Rank at elementary school level",
+                        prestasiNonAkademikValue: "1st Place Coloring Competition, 1st Place Khitobah Competition, 2nd Place Storytelling Competition, 1st Place UUD Reading Competition, Most Active Participant 1 in Standby Party",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 hours",
+                        averageHoursValue: "20.43 hours",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "Listening to Music",
+                    }
+                },
+                footer: {
+                    note: "Knowledge is the best provision for the future",
+                    signature: "–Cantika"
+                }
+            },
+            jv: {
+                fullName: "Cantika Aulia Aninditha",
+                studentInfo: "Siswi SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "Biodata Pribadi",
+                    education: "Pendhidhikan",
+                    skills: "Katrampilan",
+                    experience: "Riwayat Urip / Pengalaman",
+                    achievement: "Prestasi",
+                    dailyStatistics: "Statistik Kagiyatan Saben Dina (Dinaan)",
+                    weeklyStatistics: "Statistik Kagiyatan Saben Dina (Minggon)",
+                    hobby: "Hobi",
+                    motto: "Motto",
+                    interest: "Kasenengan",
+                    future: "Pangarep-arep & Gegayuhan Masa Depan",
+                    dataTable: "Tabel Data",
+                },
+                biodata: {
+                    name: "Asma",
+                    dob: "Panggonan, tanggal lair",
+                    address: "Alamat",
+                    gender: "Jinis Kelamin",
+                    religion: "Agama",
+                    nationality: "Kewarganegaraan",
+                    status: "Status",
+                    email: "Email",
+                    phone: "Nomer Tilpun",
+                    nameValue: "Cantika Aulia Aninditha",
+                    dobValue: "Pekalongan, 12 Agustus 2009",
+                    addressValue: "Desa Dadirejo, Dukuh Gandu Lor , RT 01 RW 05 , Tirto, Pekalongan",
+                    genderValue: "Wadon",
+                    religionValue: "Islam",
+                    nationalityValue: "Indonesia",
+                    statusValue: "Siswa",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "SDN 01 Dadirejo (2015-2021)",
+                    "SMPN 1 Tirto (2021-2024)",
+                    "SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "Duwe katrampilan ndesain grafis nganggo canva",
+                    "Masak",
+                    "Instalasi Debian"
+                ],
+                experience: [
+                    "Melu ekstrakurikuler tari",
+                    "Melu studytour menyang Bandung nalika kelas 8",
+                    "Melu ekstrakurikuler basket"
+                ],
+                achievement: [
+                    "Juara 1 Lomba Maca UUD tingkat kecamatan",
+                    "Juara 2 Lomba Crita tingkat kabupaten Pekalongan",
+                    "Juara 2 Lomba khitobah tingkat kecamatan",
+                    "Juara 1 Lomba ngewarnai gambar tingkat kecamatan",
+                    "Paling giat 1 Lomba pesta siaga tingkat kecamatan",
+                    "Juara harapan 3 Lomba Fashion show"
+                ],
+                hobby: [
+                    "Masak",
+                    "Nglangi",
+                    "Ngrungokake Musik",
+                    "Jalan-jalan"
+                ],
+                motto: "Dadia versi paling apik saka awakmu dhewe",
+                interest: [
+                    "Kasenengan ing bidang desain grafis: ngedit gambar, poster, ngedit video",
+                    "Kasenengan ing bidang teknologi: seneng sinau babagan komputer, internet, lan jaringan"
+                ],
+                future: {
+                    hope: "Neruskake pendhidhikan menyang perguruan tinggi.",
+                    ambition: "Gegayuhan: Dhokter."
+                },
+                dataTable: {
+                    title: "Tabel Data",
+                    headerCategory: "Kategori",
+                    headerDetail: "Rincian",
+                    rows: {
+                        prestasi: "Prestasi",
+                        prestasiAkademik: "Prestasi Akademik",
+                        prestasiNonAkademik: "Prestasi Non-Akademik",
+                        jumlahPrestasi: "Jumlah Prestasi",
+                        akademikCount: "Akademik",
+                        nonAkademikCount: "Non-akademik",
+                        presentasiAkademik: "Persentase Prestasi Akademik",
+                        dailyStatistics: "Statistik Kagiyatan Saben Dina (Saben Minggu)",
+                        totalHours: "Total kagiyatan saben minggu",
+                        averageHours: "Rata-rata saben dina",
+                        hobbyBreakdown: "Rincian Hobi",
+                        cooking: "Masak",
+                        listening: "Ngrungokake Musik",
+                        swimming: "Nglangi",
+                        traveling: "Jalan-jalan",
+                        hobbyMode: "Modus Hobi",
+                    },
+                    values: {
+                        prestasiAkademikValue: "Peringkat 1 tingkat SD",
+                        prestasiNonAkademikValue: "Juara 1 Lomba Ngewarnai gambar, Juara 1 lomba khitobah, Juara 2 lomba crita, Juara 1 lomba maca UUD, Paling Giat 1 Pesta Siaga",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 jam",
+                        averageHoursValue: "20.43 jam",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "Ngrungokake Musik",
+                    }
+                },
+                footer: {
+                    note: "Ngilmu iku bekal paling apik kanggo masa depan",
+                    signature: "–Cantika"
+                }
+            },
+            ar: {
+                fullName: "كانتيكا أوليا أنيندثا",
+                studentInfo: "طالبة في مدرسة SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "البيانات الشخصية",
+                    education: "التعليم",
+                    skills: "المهارات",
+                    experience: "السيرة الذاتية / الخبرة",
+                    achievement: "الإنجازات",
+                    dailyStatistics: "إحصائيات الأنشطة اليومية",
+                    weeklyStatistics: "إحصائيات الأنشطة الأسبوعية",
+                    hobby: "الهوايات",
+                    motto: "الشعار",
+                    interest: "الاهتمامات",
+                    future: "الآمال والطموحات المستقبلية",
+                    dataTable: "جدول البيانات",
+                },
+                biodata: {
+                    name: "الاسم",
+                    dob: "مكان وتاريخ الميلاد",
+                    address: "العنوان",
+                    gender: "الجنس",
+                    religion: "الديانة",
+                    nationality: "الجنسية",
+                    status: "الحالة",
+                    email: "البريد الإلكتروني",
+                    phone: "رقم الهاتف",
+                    nameValue: "كانتيكا أوليا أنيندثا",
+                    dobValue: "بيكالونجان، 12 أغسطس 2009",
+                    addressValue: "قرية داديريغو، دوكوه غاندو لور، RT 01 RW 05، تيرتو، بيكالونجان",
+                    genderValue: "أنثى",
+                    religionValue: "الإسلام",
+                    nationalityValue: "إندونيسيا",
+                    statusValue: "طالبة",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "مدرسة SDN 01 داديريغو (2015-2021)",
+                    "مدرسة SMPN 1 تيرتو (2021-2024)",
+                    "مدرسة SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "تتمتع بمهارة التصميم الجرافيكي باستخدام كانفا",
+                    "الطهي",
+                    "تثبيت نظام دبيان"
+                ],
+                experience: [
+                    "شاركت في الأنشطة اللامنهجية للرقص",
+                    "ذهبت في رحلة دراسية إلى باندونغ في الصف الثامن",
+                    "شاركت في الأنشطة اللامنهجية لكرة السلة"
+                ],
+                achievement: [
+                    "المركز الأول في مسابقة قراءة دستور UUD على مستوى المديرية الفرعية",
+                    "المركز الثاني في مسابقة السرد القصصي على مستوى مديرية بيكالونجان",
+                    "المركز الثاني في مسابقة الخطابة على مستوى المديرية الفرعية",
+                    "المركز الأول في مسابقة التلوين على مستوى المديرية الفرعية",
+                    "المركز الأول في نشاط حزب الاستعداد على مستوى المديرية الفرعية",
+                    "المركز الثالث الشرفي في مسابقة عروض الأزياء"
+                ],
+                hobby: [
+                    "الطهي",
+                    "السباحة",
+                    "الاستماع إلى الموسيقى",
+                    "التنزه"
+                ],
+                motto: "كن أفضل نسخة من نفسك",
+                interest: [
+                    "اهتمام بمجال التصميم الجرافيكي: تحرير الصور، الملصقات، تحرير الفيديو",
+                    "اهتمام بمجال التكنولوجيا: مهتمة بتعلم الكمبيوتر، الإنترنت، والشبكات"
+                ],
+                future: {
+                    hope: "متابعة التعليم في الجامعة.",
+                    ambition: "الطموح: طبيبة."
+                },
+                dataTable: {
+                    title: "جدول البيانات",
+                    headerCategory: "الفئة",
+                    headerDetail: "التفاصيل",
+                    rows: {
+                        prestasi: "الإنجاز",
+                        prestasiAkademik: "الإنجاز الأكاديمي",
+                        prestasiNonAkademik: "الإنجاز غير الأكاديمي",
+                        jumlahPrestasi: "إجمالي الإنجازات",
+                        akademikCount: "أكاديمي",
+                        nonAkademikCount: "غير أكاديمي",
+                        presentasiAkademik: "عرض الإنجاز الأكاديمي",
+                        dailyStatistics: "إحصائيات الأنشطة اليومية (أسبوعيًا)",
+                        totalHours: "إجمالي الأنشطة الأسبوعية",
+                        averageHours: "متوسط الساعات اليومية",
+                        hobbyBreakdown: "توزيع الهوايات",
+                        cooking: "الطهي",
+                        listening: "الاستماع إلى الموسيقى",
+                        swimming: "السباحة",
+                        traveling: "التنزه",
+                        hobbyMode: "وضع الهواية",
+                    },
+                    values: {
+                        prestasiAkademikValue: "المرتبة الأولى على مستوى المدرسة الابتدائية",
+                        prestasiNonAkademikValue: "المركز الأول في مسابقة التلوين، المركز الأول في مسابقة الخطابة، المركز الثاني في مسابقة السرد القصصي، المركز الأول في مسابقة قراءة دستور UUD، الأكثر نشاطًا في حزب الاستعداد",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 ساعة",
+                        averageHoursValue: "20.43 ساعة",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "الاستماع إلى الموسيقى",
+                    }
+                },
+                footer: {
+                    note: "المعرفة هي أفضل زاد للمستقبل",
+                    signature: "–كانتيكا"
+                }
+            },
+            jv: {
+                fullName: "Cantika Aulia Aninditha",
+                studentInfo: "Siswi SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "Biodata Pribadi",
+                    education: "Pendhidhikan",
+                    skills: "Katrampilan",
+                    experience: "Riwayat Urip / Pengalaman",
+                    achievement: "Prestasi",
+                    dailyStatistics: "Statistik Kagiyatan Saben Dina (Dinaan)",
+                    weeklyStatistics: "Statistik Kagiyatan Saben Dina (Minggon)",
+                    hobby: "Hobi",
+                    motto: "Motto",
+                    interest: "Kasenengan",
+                    future: "Pangarep-arep & Gegayuhan Masa Depan",
+                    dataTable: "Tabel Data",
+                },
+                biodata: {
+                    name: "Asma",
+                    dob: "Panggonan, tanggal lair",
+                    address: "Alamat",
+                    gender: "Jinis Kelamin",
+                    religion: "Agama",
+                    nationality: "Kewarganegaraan",
+                    status: "Status",
+                    email: "Email",
+                    phone: "Nomer Tilpun",
+                    nameValue: "Cantika Aulia Aninditha",
+                    dobValue: "Pekalongan, 12 Agustus 2009",
+                    addressValue: "Desa Dadirejo, Dukuh Gandu Lor , RT 01 RW 05 , Tirto, Pekalongan",
+                    genderValue: "Wadon",
+                    religionValue: "Islam",
+                    nationalityValue: "Indonesia",
+                    statusValue: "Siswa",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "SDN 01 Dadirejo (2015-2021)",
+                    "SMPN 1 Tirto (2021-2024)",
+                    "SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "Duwe katrampilan ndesain grafis nganggo canva",
+                    "Masak",
+                    "Instalasi Debian"
+                ],
+                experience: [
+                    "Melu ekstrakurikuler tari",
+                    "Melu studytour menyang Bandung nalika kelas 8",
+                    "Melu ekstrakurikuler basket"
+                ],
+                achievement: [
+                    "Juara 1 Lomba Maca UUD tingkat kecamatan",
+                    "Juara 2 Lomba Crita tingkat kabupaten Pekalongan",
+                    "Juara 2 Lomba khitobah tingkat kecamatan",
+                    "Juara 1 Lomba ngewarnai gambar tingkat kecamatan",
+                    "Paling giat 1 Lomba pesta siaga tingkat kecamatan",
+                    "Juara harapan 3 Lomba Fashion show"
+                ],
+                hobby: [
+                    "Masak",
+                    "Nglangi",
+                    "Ngrungokake Musik",
+                    "Jalan-jalan"
+                ],
+                motto: "Dadia versi paling apik saka awakmu dhewe",
+                interest: [
+                    "Kasenengan ing bidang desain grafis: ngedit gambar, poster, ngedit video",
+                    "Kasenengan ing bidang teknologi: seneng sinau babagan komputer, internet, lan jaringan"
+                ],
+                future: {
+                    hope: "Neruskake pendhidhikan menyang perguruan tinggi.",
+                    ambition: "Gegayuhan: Dhokter."
+                },
+                dataTable: {
+                    title: "Tabel Data",
+                    headerCategory: "Kategori",
+                    headerDetail: "Rincian",
+                    rows: {
+                        prestasi: "Prestasi",
+                        prestasiAkademik: "Prestasi Akademik",
+                        prestasiNonAkademik: "Prestasi Non-Akademik",
+                        jumlahPrestasi: "Jumlah Prestasi",
+                        akademikCount: "Akademik",
+                        nonAkademikCount: "Non-akademik",
+                        presentasiAkademik: "Persentase Prestasi Akademik",
+                        dailyStatistics: "Statistik Kagiyatan Saben Dina (Saben Minggu)",
+                        totalHours: "Total kagiyatan saben minggu",
+                        averageHours: "Rata-rata saben dina",
+                        hobbyBreakdown: "Rincian Hobi",
+                        cooking: "Masak",
+                        listening: "Ngrungokake Musik",
+                        swimming: "Nglangi",
+                        traveling: "Jalan-jalan",
+                        hobbyMode: "Modus Hobi",
+                    },
+                    values: {
+                        prestasiAkademikValue: "Peringkat 1 tingkat SD",
+                        prestasiNonAkademikValue: "Juara 1 Lomba Ngewarnai gambar, Juara 1 lomba khitobah, Juara 2 lomba crita, Juara 1 lomba maca UUD, Paling Giat 1 Pesta Siaga",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 jam",
+                        averageHoursValue: "20.43 jam",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "Ngrungokake Musik",
+                    }
+                },
+                footer: {
+                    note: "Ngilmu iku bekal paling apik kanggo masa depan",
+                    signature: "–Cantika"
+                }
+            },
+            ar: {
+                fullName: "كانتيكا أوليا أنيندثا",
+                studentInfo: "طالبة في مدرسة SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "البيانات الشخصية",
+                    education: "التعليم",
+                    skills: "المهارات",
+                    experience: "السيرة الذاتية / الخبرة",
+                    achievement: "الإنجازات",
+                    dailyStatistics: "إحصائيات الأنشطة اليومية",
+                    weeklyStatistics: "إحصائيات الأنشطة الأسبوعية",
+                    hobby: "الهوايات",
+                    motto: "الشعار",
+                    interest: "الاهتمامات",
+                    future: "الآمال والطموحات المستقبلية",
+                    dataTable: "جدول البيانات",
+                },
+                biodata: {
+                    name: "الاسم",
+                    dob: "مكان وتاريخ الميلاد",
+                    address: "العنوان",
+                    gender: "الجنس",
+                    religion: "الديانة",
+                    nationality: "الجنسية",
+                    status: "الحالة",
+                    email: "البريد الإلكتروني",
+                    phone: "رقم الهاتف",
+                    nameValue: "كانتيكا أوليا أنيندثا",
+                    dobValue: "بيكالونجان، 12 أغسطس 2009",
+                    addressValue: "قرية داديريغو، دوكوه غاندو لور، RT 01 RW 05، تيرتو، بيكالونجان",
+                    genderValue: "أنثى",
+                    religionValue: "الإسلام",
+                    nationalityValue: "إندونيسيا",
+                    statusValue: "طالبة",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "مدرسة SDN 01 داديريغو (2015-2021)",
+                    "مدرسة SMPN 1 تيرتو (2021-2024)",
+                    "مدرسة SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "تتمتع بمهارة التصميم الجرافيكي باستخدام كانفا",
+                    "الطهي",
+                    "تثبيت نظام دبيان"
+                ],
+                experience: [
+                    "شاركت في الأنشطة اللامنهجية للرقص",
+                    "ذهبت في رحلة دراسية إلى باندونغ في الصف الثامن",
+                    "شاركت في الأنشطة اللامنهجية لكرة السلة"
+                ],
+                achievement: [
+                    "المركز الأول في مسابقة قراءة دستور UUD على مستوى المديرية الفرعية",
+                    "المركز الثاني في مسابقة السرد القصصي على مستوى مديرية بيكالونجان",
+                    "المركز الثاني في مسابقة الخطابة على مستوى المديرية الفرعية",
+                    "المركز الأول في مسابقة التلوين على مستوى المديرية الفرعية",
+                    "المركز الأول في نشاط حزب الاستعداد على مستوى المديرية الفرعية",
+                    "المركز الثالث الشرفي في مسابقة عروض الأزياء"
+                ],
+                hobby: [
+                    "الطهي",
+                    "السباحة",
+                    "الاستماع إلى الموسيقى",
+                    "التنزه"
+                ],
+                motto: "كن أفضل نسخة من نفسك",
+                interest: [
+                    "اهتمام بمجال التصميم الجرافيكي: تحرير الصور، الملصقات، تحرير الفيديو",
+                    "اهتمام بمجال التكنولوجيا: مهتمة بتعلم الكمبيوتر، الإنترنت، والشبكات"
+                ],
+                future: {
+                    hope: "متابعة التعليم في الجامعة.",
+                    ambition: "الطموح: طبيبة."
+                },
+                dataTable: {
+                    title: "جدول البيانات",
+                    headerCategory: "الفئة",
+                    headerDetail: "التفاصيل",
+                    rows: {
+                        prestasi: "الإنجاز",
+                        prestasiAkademik: "الإنجاز الأكاديمي",
+                        prestasiNonAkademik: "الإنجاز غير الأكاديمي",
+                        jumlahPrestasi: "إجمالي الإنجازات",
+                        akademikCount: "أكاديمي",
+                        nonAkademikCount: "غير أكاديمي",
+                        presentasiAkademik: "عرض الإنجاز الأكاديمي",
+                        dailyStatistics: "إحصائيات الأنشطة اليومية (أسبوعيًا)",
+                        totalHours: "إجمالي الأنشطة الأسبوعية",
+                        averageHours: "متوسط الساعات اليومية",
+                        hobbyBreakdown: "توزيع الهوايات",
+                        cooking: "الطهي",
+                        listening: "الاستماع إلى الموسيقى",
+                        swimming: "السباحة",
+                        traveling: "التنزه",
+                        hobbyMode: "وضع الهواية",
+                    },
+                    values: {
+                        prestasiAkademikValue: "المرتبة الأولى على مستوى المدرسة الابتدائية",
+                        prestasiNonAkademikValue: "المركز الأول في مسابقة التلوين، المركز الأول في مسابقة الخطابة، المركز الثاني في مسابقة السرد القصصي، المركز الأول في مسابقة قراءة دستور UUD، الأكثر نشاطًا في حزب الاستعداد",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 ساعة",
+                        averageHoursValue: "20.43 ساعة",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "الاستماع إلى الموسيقى",
+                    }
+                },
+                footer: {
+                    note: "المعرفة هي أفضل زاد للمستقبل",
+                    signature: "–كانتيكا"
+                }
+            },
+            jw: {
+                fullName: "ꦕꦤ꧀ꦠꦶꦏꦄꦮꦸꦭꦶꦪꦄꦤꦶꦤ꧀ꦢꦶꦠ",
+                studentInfo: "ꦱꦶꦱ꧀ꦮꦶꦱ꧀ꦩ꧀ꦏ꧀ꦩꦄ'ꦫꦶꦥ꧀ꦤꦸꦠꦶꦂꦠ",
+                sections: {
+                    biodata: "ꦧꦶꦪꦺꦴꦢꦠꦥꦿꦶꦧꦢꦶ",
+                    education: "ꦥꦼꦤ꧀ꦝꦶꦝꦶꦏꦤ꧀",
+                    skills: "ꦏꦠꦿꦩ꧀ꦥꦶꦭꦤ꧀",
+                    experience: "ꦫꦶꦮꦪꦠ꧀ꦈꦫꦶꦥ꧀꧈ꦥꦔꦭꦩꦤ꧀",
+                    achievement: "ꦥꦿꦼꦱ꧀ꦠꦱꦶ",
+                    dailyStatistics: "ꦱ꧀ꦠꦠꦶꦱ꧀ꦠꦶꦏ꧀ꦏꦒꦶꦪꦠꦤ꧀ꦱꦧꦼꦤ꧀ꦢꦶꦤ (ꦢꦶꦤꦄꦤ꧀)",
+                    weeklyStatistics: "ꦱ꧀ꦠꦠꦶꦱ꧀ꦠꦶꦏ꧀ꦏꦒꦶꦪꦠꦤ꧀ꦱꦧꦼꦤ꧀ꦢꦶꦤ (ꦩꦶꦁꦒꦺꦴꦤ꧀)",
+                    hobby: "ꦲꦺꦴꦧꦶ",
+                    motto: "ꦩꦺꦴꦠ꧀ꦠꦺꦴ",
+                    interest: "ꦏꦱꦼꦤꦼꦔꦤ꧀",
+                    future: "ꦥꦔꦫꦼꦥ꧀ꦄꦫꦼꦥ꧀ꦭꦤ꧀ꦒꦼꦒꦪꦸꦲꦤ꧀ꦩꦱꦢꦼꦥꦤ꧀",
+                    dataTable: "ꦠꦧꦼꦭ꧀ꦢꦠ",
+                },
+                biodata: {
+                    name: "ꦄꦱ꧀ꦩ",
+                    dob: "ꦥꦁꦒꦺꦴꦤꦤ꧀, ꦠꦁꦒꦭ꧀ꦭꦻꦂ",
+                    address: "ꦄꦭꦩꦠ꧀",
+                    gender: "ꦗꦶꦤꦶꦱ꧀ꦏꦼꦭꦩꦶꦤ꧀",
+                    religion: "ꦄꦒꦩ",
+                    nationality: "ꦏꦼꦮꦂꦒꦤꦒꦫꦄꦤ꧀",
+                    status: "ꦱ꧀ꦠꦠꦸꦱ꧀",
+                    email: "ꦌꦩꦻꦭ꧀",
+                    phone: "ꦤꦺꦴꦩꦺꦂꦠꦶꦭ꧀ꦥꦸꦤ꧀",
+                    nameValue: "ꦕꦤ꧀ꦠꦶꦏꦄꦮꦸꦭꦶꦪꦄꦤꦶꦤ꧀ꦢꦶꦠ",
+                    dobValue: "ꦥꦼꦏꦭꦺꦴꦁꦔꦤ꧀, 12 ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀2009",
+                    addressValue: "ꦢꦼꦱꦢꦢꦶꦫꦺꦗꦺꦴ, ꦢꦸꦏꦸꦃꦒꦤ꧀ꦢꦸꦭꦺꦴꦂ, ꦫ꧀ꦠ01 ꦫ꧀ꦮ05, ꦠꦶꦂꦠ, ꦥꦼꦏꦭꦺꦴꦁꦔꦤ꧀",
+                    genderValue: "ꦮꦢꦺꦴꦤ꧀",
+                    religionValue: "ꦆꦱ꧀ꦭꦩ꧀",
+                    nationalityValue: "ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ",
+                    statusValue: "ꦱꦶꦱ꧀ꦮ",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "SDN 01 Dadirejo (2015-2021)",
+                    "SMPN 1 Tirto (2021-2024)",
+                    "SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "Duwe katrampilan ndesain grafis nganggo canva",
+                    "Masak",
+                    "Instalasi Debian"
+                ],
+                experience: [
+                    "Melu ekstrakurikuler tari",
+                    "Melu studytour menyang Bandung nalika kelas 8",
+                    "Melu ekstrakurikuler basket"
+                ],
+                achievement: [
+                    "Juara 1 Lomba Maca UUD tingkat kecamatan",
+                    "Juara 2 Lomba Crita tingkat kabupaten Pekalongan",
+                    "Juara 2 Lomba khitobah tingkat kecamatan",
+                    "Juara 1 Lomba ngewarnai gambar tingkat kecamatan",
+                    "Paling giat 1 Lomba pesta siaga tingkat kecamatan",
+                    "Juara harapan 3 Lomba Fashion show"
+                ],
+                hobby: [
+                    "Masak",
+                    "Nglangi",
+                    "Ngrungokake Musik",
+                    "Jalan-jalan"
+                ],
+                motto: "Dadia versi paling apik saka awakmu dhewe",
+                interest: [
+                    "Kasenengan ing bidang desain grafis: ngedit gambar, poster, ngedit video",
+                    "Kasenengan ing bidang teknologi: seneng sinau babagan komputer, internet, lan jaringan"
+                ],
+                future: {
+                    hope: "Neruskake pendhidhikan menyang perguruan tinggi.",
+                    ambition: "Gegayuhan: Dhokter."
+                },
+                dataTable: {
+                    title: "Tabel Data",
+                    headerCategory: "Kategori",
+                    headerDetail: "Rincian",
+                    rows: {
+                        prestasi: "Prestasi",
+                        prestasiAkademik: "Prestasi Akademik",
+                        prestasiNonAkademik: "Prestasi Non-Akademik",
+                        jumlahPrestasi: "Jumlah Prestasi",
+                        akademikCount: "Akademik",
+                        nonAkademikCount: "Non-akademik",
+                        presentasiAkademik: "Persentase Prestasi Akademik",
+                        dailyStatistics: "Statistik Kagiyatan Saben Dina (Saben Minggu)",
+                        totalHours: "Total kagiyatan saben minggu",
+                        averageHours: "Rata-rata saben dina",
+                        hobbyBreakdown: "Rincian Hobi",
+                        cooking: "Masak",
+                        listening: "Ngrungokake Musik",
+                        swimming: "Nglangi",
+                        traveling: "Jalan-jalan",
+                        hobbyMode: "Modus Hobi",
+                    },
+                    values: {
+                        prestasiAkademikValue: "Peringkat 1 tingkat SD",
+                        prestasiNonAkademikValue: "Juara 1 Lomba Ngewarnai gambar, Juara 1 lomba khitobah, Juara 2 lomba crita, Juara 1 lomba maca UUD, Paling Giat 1 Pesta Siaga",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 jam",
+                        averageHoursValue: "20.43 jam",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "Ngrungokake Musik",
+                    }
+                },
+                footer: {
+                    note: "Ngilmu iku bekal paling apik kanggo masa depan",
+                    signature: "–Cantika"
+                }
+            },
+            ar: {
+                fullName: "كانتيكا أوليا أنيندثا",
+                studentInfo: "طالبة في مدرسة SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "البيانات الشخصية",
+                    education: "التعليم",
+                    skills: "المهارات",
+                    experience: "السيرة الذاتية / الخبرة",
+                    achievement: "الإنجازات",
+                    dailyStatistics: "إحصائيات الأنشطة اليومية",
+                    weeklyStatistics: "إحصائيات الأنشطة الأسبوعية",
+                    hobby: "الهوايات",
+                    motto: "الشعار",
+                    interest: "الاهتمامات",
+                    future: "الآمال والطموحات المستقبلية",
+                    dataTable: "جدول البيانات",
+                },
+                biodata: {
+                    name: "الاسم",
+                    dob: "مكان وتاريخ الميلاد",
+                    address: "العنوان",
+                    gender: "الجنس",
+                    religion: "الديانة",
+                    nationality: "الجنسية",
+                    status: "الحالة",
+                    email: "البريد الإلكتروني",
+                    phone: "رقم الهاتف",
+                    nameValue: "كانتيكا أوليا أنيندثا",
+                    dobValue: "بيكالونجان، 12 أغسطس 2009",
+                    addressValue: "قرية داديريغو، دوكوه غاندو لور، RT 01 RW 05، تيرتو، بيكالونجان",
+                    genderValue: "أنثى",
+                    religionValue: "الإسلام",
+                    nationalityValue: "إندونيسيا",
+                    statusValue: "طالبة",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "مدرسة SDN 01 داديريغو (2015-2021)",
+                    "مدرسة SMPN 1 تيرتو (2021-2024)",
+                    "مدرسة SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "تتمتع بمهارة التصميم الجرافيكي باستخدام كانفا",
+                    "الطهي",
+                    "تثبيت نظام دبيان"
+                ],
+                experience: [
+                    "شاركت في الأنشطة اللامنهجية للرقص",
+                    "ذهبت في رحلة دراسية إلى باندونغ في الصف الثامن",
+                    "شاركت في الأنشطة اللامنهجية لكرة السلة"
+                ],
+                achievement: [
+                    "المركز الأول في مسابقة قراءة دستور UUD على مستوى المديرية الفرعية",
+                    "المركز الثاني في مسابقة السرد القصصي على مستوى مديرية بيكالونجان",
+                    "المركز الثاني في مسابقة الخطابة على مستوى المديرية الفرعية",
+                    "المركز الأول في مسابقة التلوين على مستوى المديرية الفرعية",
+                    "المركز الأول في نشاط حزب الاستعداد على مستوى المديرية الفرعية",
+                    "المركز الثالث الشرفي في مسابقة عروض الأزياء"
+                ],
+                hobby: [
+                    "الطهي",
+                    "السباحة",
+                    "الاستماع إلى الموسيقى",
+                    "التنزه"
+                ],
+                motto: "كن أفضل نسخة من نفسك",
+                interest: [
+                    "اهتمام بمجال التصميم الجرافيكي: تحرير الصور، الملصقات، تحرير الفيديو",
+                    "اهتمام بمجال التكنولوجيا: مهتمة بتعلم الكمبيوتر، الإنترنت، والشبكات"
+                ],
+                future: {
+                    hope: "متابعة التعليم في الجامعة.",
+                    ambition: "الطموح: طبيبة."
+                },
+                dataTable: {
+                    title: "جدول البيانات",
+                    headerCategory: "الفئة",
+                    headerDetail: "التفاصيل",
+                    rows: {
+                        prestasi: "الإنجاز",
+                        prestasiAkademik: "الإنجاز الأكاديمي",
+                        prestasiNonAkademik: "الإنجاز غير الأكاديمي",
+                        jumlahPrestasi: "إجمالي الإنجازات",
+                        akademikCount: "أكاديمي",
+                        nonAkademikCount: "غير أكاديمي",
+                        presentasiAkademik: "عرض الإنجاز الأكاديمي",
+                        dailyStatistics: "إحصائيات الأنشطة اليومية (أسبوعيًا)",
+                        totalHours: "إجمالي الأنشطة الأسبوعية",
+                        averageHours: "متوسط الساعات اليومية",
+                        hobbyBreakdown: "توزيع الهوايات",
+                        cooking: "الطهي",
+                        listening: "الاستماع إلى الموسيقى",
+                        swimming: "السباحة",
+                        traveling: "التنزه",
+                        hobbyMode: "وضع الهواية",
+                    },
+                    values: {
+                        prestasiAkademikValue: "المرتبة الأولى على مستوى المدرسة الابتدائية",
+                        prestasiNonAkademikValue: "المركز الأول في مسابقة التلوين، المركز الأول في مسابقة الخطابة، المركز الثاني في مسابقة السرد القصصي، المركز الأول في مسابقة قراءة دستور UUD، الأكثر نشاطًا في حزب الاستعداد",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 ساعة",
+                        averageHoursValue: "20.43 ساعة",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "الاستماع إلى الموسيقى",
+                    }
+                },
+                footer: {
+                    note: "المعرفة هي أفضل زاد للمستقبل",
+                    signature: "–كانتيكا"
+                }
+            },
+            jw: {
+                fullName: "ꦕꦤ꧀ꦠꦶꦏꦄꦮꦸꦭꦶꦪꦄꦤꦶꦤ꧀ꦢꦶꦠ",
+                studentInfo: "ꦱꦶꦱ꧀ꦮꦶꦱ꧀ꦩ꧀ꦏ꧀ꦩꦄ'ꦫꦶꦥ꧀ꦤꦸꦠꦶꦂꦠ",
+                sections: {
+                    biodata: "ꦧꦶꦪꦺꦴꦢꦠꦥꦿꦶꦧꦢꦶ",
+                    education: "ꦥꦼꦤ꧀ꦝꦶꦝꦶꦏꦤ꧀",
+                    skills: "ꦏꦠꦿꦩ꧀ꦥꦶꦭꦤ꧀",
+                    experience: "ꦫꦶꦮꦪꦠ꧀ꦈꦫꦶꦥ꧀꧈ꦥꦔꦭꦩꦤ꧀",
+                    achievement: "ꦥꦿꦼꦱ꧀ꦠꦱꦶ",
+                    dailyStatistics: "ꦱ꧀ꦠꦠꦶꦱ꧀ꦠꦶꦏ꧀ꦏꦒꦶꦪꦠꦤ꧀ꦱꦧꦼꦤ꧀ꦢꦶꦤ (ꦢꦶꦤꦄꦤ꧀)",
+                    weeklyStatistics: "ꦱ꧀ꦠꦠꦶꦱ꧀ꦠꦶꦏ꧀ꦏꦒꦶꦪꦠꦤ꧀ꦱꦧꦼꦤ꧀ꦢꦶꦤ (ꦩꦶꦁꦒꦺꦴꦤ꧀)",
+                    hobby: "ꦲꦺꦴꦧꦶ",
+                    motto: "ꦩꦺꦴꦠ꧀ꦠꦺꦴ",
+                    interest: "ꦏꦱꦼꦤꦼꦔꦤ꧀",
+                    future: "ꦥꦔꦫꦼꦥ꧀ꦄꦫꦼꦥ꧀ꦭꦤ꧀ꦒꦼꦒꦪꦸꦲꦤ꧀ꦩꦱꦢꦼꦥꦤ꧀",
+                    dataTable: "ꦠꦧꦼꦭ꧀ꦢꦠ",
+                },
+                biodata: {
+                    name: "ꦄꦱ꧀ꦩ",
+                    dob: "ꦥꦁꦒꦺꦴꦤꦤ꧀, ꦠꦁꦒꦭ꧀ꦭꦻꦂ",
+                    address: "ꦄꦭꦩꦠ꧀",
+                    gender: "ꦗꦶꦤꦶꦱ꧀ꦏꦼꦭꦩꦶꦤ꧀",
+                    religion: "ꦄꦒꦩ",
+                    nationality: "ꦏꦼꦮꦂꦒꦤꦒꦫꦄꦤ꧀",
+                    status: "ꦱ꧀ꦠꦠꦸꦱ꧀",
+                    email: "ꦌꦩꦻꦭ꧀",
+                    phone: "ꦤꦺꦴꦩꦺꦂꦠꦶꦭ꧀ꦥꦸꦤ꧀",
+                    nameValue: "ꦕꦤ꧀ꦠꦶꦏꦄꦮꦸꦭꦶꦪꦄꦤꦶꦤ꧀ꦢꦶꦠ",
+                    dobValue: "ꦥꦼꦏꦭꦺꦴꦁꦔꦤ꧀, 12 ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀2009",
+                    addressValue: "ꦢꦼꦱꦢꦢꦶꦫꦺꦗꦺꦴ, ꦢꦸꦏꦸꦃꦒꦤ꧀ꦢꦸꦭꦺꦴꦂ, ꦫ꧀ꦠ01 ꦫ꧀ꦮ05, ꦠꦶꦂꦠ, ꦥꦼꦏꦭꦺꦴꦁꦔꦤ꧀",
+                    genderValue: "ꦮꦢꦺꦴꦤ꧀",
+                    religionValue: "ꦆꦱ꧀ꦭꦩ꧀",
+                    nationalityValue: "ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ",
+                    statusValue: "ꦱꦶꦱ꧀ꦮ",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "SDN 01 Dadirejo (2015-2021)",
+                    "SMPN 1 Tirto (2021-2024)",
+                    "SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "Duwe katrampilan ndesain grafis nganggo canva",
+                    "Masak",
+                    "Instalasi Debian"
+                ],
+                experience: [
+                    "Melu ekstrakurikuler tari",
+                    "Melu studytour menyang Bandung nalika kelas 8",
+                    "Melu ekstrakurikuler basket"
+                ],
+                achievement: [
+                    "Juara 1 Lomba Maca UUD tingkat kecamatan",
+                    "Juara 2 Lomba Crita tingkat kabupaten Pekalongan",
+                    "Juara 2 Lomba khitobah tingkat kecamatan",
+                    "Juara 1 Lomba ngewarnai gambar tingkat kecamatan",
+                    "Paling giat 1 Lomba pesta siaga tingkat kecamatan",
+                    "Juara harapan 3 Lomba Fashion show"
+                ],
+                hobby: [
+                    "Masak",
+                    "Nglangi",
+                    "Ngrungokake Musik",
+                    "Jalan-jalan"
+                ],
+                motto: "Dadia versi paling apik saka awakmu dhewe",
+                interest: [
+                    "Kasenengan ing bidang desain grafis: ngedit gambar, poster, ngedit video",
+                    "Kasenengan ing bidang teknologi: seneng sinau babagan komputer, internet, lan jaringan"
+                ],
+                future: {
+                    hope: "Neruskake pendhidhikan menyang perguruan tinggi.",
+                    ambition: "Gegayuhan: Dhokter."
+                },
+                dataTable: {
+                    title: "Tabel Data",
+                    headerCategory: "Kategori",
+                    headerDetail: "Rincian",
+                    rows: {
+                        prestasi: "Prestasi",
+                        prestasiAkademik: "Prestasi Akademik",
+                        prestasiNonAkademik: "Prestasi Non-Akademik",
+                        jumlahPrestasi: "Jumlah Prestasi",
+                        akademikCount: "Akademik",
+                        nonAkademikCount: "Non-akademik",
+                        presentasiAkademik: "Persentase Prestasi Akademik",
+                        dailyStatistics: "Statistik Kagiyatan Saben Dina (Saben Minggu)",
+                        totalHours: "Total kagiyatan saben minggu",
+                        averageHours: "Rata-rata saben dina",
+                        hobbyBreakdown: "Rincian Hobi",
+                        cooking: "Masak",
+                        listening: "Ngrungokake Musik",
+                        swimming: "Nglangi",
+                        traveling: "Jalan-jalan",
+                        hobbyMode: "Modus Hobi",
+                    },
+                    values: {
+                        prestasiAkademikValue: "Peringkat 1 tingkat SD",
+                        prestasiNonAkademikValue: "Juara 1 Lomba Ngewarnai gambar, Juara 1 lomba khitobah, Juara 2 lomba crita, Juara 1 lomba maca UUD, Paling Giat 1 Pesta Siaga",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 jam",
+                        averageHoursValue: "20.43 jam",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "Ngrungokake Musik",
+                    }
+                },
+                footer: {
+                    note: "Ngilmu iku bekal paling apik kanggo masa depan",
+                    signature: "–Cantika"
+                }
+            },
+            ar: {
+                fullName: "كانتيكا أوليا أنيندثا",
+                studentInfo: "طالبة في مدرسة SMK Ma'arif NU Tirto",
+                sections: {
+                    biodata: "البيانات الشخصية",
+                    education: "التعليم",
+                    skills: "المهارات",
+                    experience: "السيرة الذاتية / الخبرة",
+                    achievement: "الإنجازات",
+                    dailyStatistics: "إحصائيات الأنشطة اليومية",
+                    weeklyStatistics: "إحصائيات الأنشطة الأسبوعية",
+                    hobby: "الهوايات",
+                    motto: "الشعار",
+                    interest: "الاهتمامات",
+                    future: "الآمال والطموحات المستقبلية",
+                    dataTable: "جدول البيانات",
+                },
+                biodata: {
+                    name: "الاسم",
+                    dob: "مكان وتاريخ الميلاد",
+                    address: "العنوان",
+                    gender: "الجنس",
+                    religion: "الديانة",
+                    nationality: "الجنسية",
+                    status: "الحالة",
+                    email: "البريد الإلكتروني",
+                    phone: "رقم الهاتف",
+                    nameValue: "كانتيكا أوليا أنيندثا",
+                    dobValue: "بيكالونجان، 12 أغسطس 2009",
+                    addressValue: "قرية داديريغو، دوكوه غاندو لور، RT 01 RW 05، تيرتو، بيكالونجان",
+                    genderValue: "أنثى",
+                    religionValue: "الإسلام",
+                    nationalityValue: "إندونيسيا",
+                    statusValue: "طالبة",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "مدرسة SDN 01 داديريغو (2015-2021)",
+                    "مدرسة SMPN 1 تيرتو (2021-2024)",
+                    "مدرسة SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "تتمتع بمهارة التصميم الجرافيكي باستخدام كانفا",
+                    "الطهي",
+                    "تثبيت نظام دبيان"
+                ],
+                experience: [
+                    "شاركت في الأنشطة اللامنهجية للرقص",
+                    "ذهبت في رحلة دراسية إلى باندونغ في الصف الثامن",
+                    "شاركت في الأنشطة اللامنهجية لكرة السلة"
+                ],
+                achievement: [
+                    "المركز الأول في مسابقة قراءة دستور UUD على مستوى المديرية الفرعية",
+                    "المركز الثاني في مسابقة السرد القصصي على مستوى مديرية بيكالونجان",
+                    "المركز الثاني في مسابقة الخطابة على مستوى المديرية الفرعية",
+                    "المركز الأول في مسابقة التلوين على مستوى المديرية الفرعية",
+                    "المركز الأول في نشاط حزب الاستعداد على مستوى المديرية الفرعية",
+                    "المركز الثالث الشرفي في مسابقة عروض الأزياء"
+                ],
+                hobby: [
+                    "الطهي",
+                    "السباحة",
+                    "الاستماع إلى الموسيقى",
+                    "التنزه"
+                ],
+                motto: "كن أفضل نسخة من نفسك",
+                interest: [
+                    "اهتمام بمجال التصميم الجرافيكي: تحرير الصور، الملصقات، تحرير الفيديو",
+                    "اهتمام بمجال التكنولوجيا: مهتمة بتعلم الكمبيوتر، الإنترنت، والشبكات"
+                ],
+                future: {
+                    hope: "متابعة التعليم في الجامعة.",
+                    ambition: "الطموح: طبيبة."
+                },
+                dataTable: {
+                    title: "جدول البيانات",
+                    headerCategory: "الفئة",
+                    headerDetail: "التفاصيل",
+                    rows: {
+                        prestasi: "الإنجاز",
+                        prestasiAkademik: "الإنجاز الأكاديمي",
+                        prestasiNonAkademik: "الإنجاز غير الأكاديمي",
+                        jumlahPrestasi: "إجمالي الإنجازات",
+                        akademikCount: "أكاديمي",
+                        nonAkademikCount: "غير أكاديمي",
+                        presentasiAkademik: "عرض الإنجاز الأكاديمي",
+                        dailyStatistics: "إحصائيات الأنشطة اليومية (أسبوعيًا)",
+                        totalHours: "إجمالي الأنشطة الأسبوعية",
+                        averageHours: "متوسط الساعات اليومية",
+                        hobbyBreakdown: "توزيع الهوايات",
+                        cooking: "الطهي",
+                        listening: "الاستماع إلى الموسيقى",
+                        swimming: "السباحة",
+                        traveling: "التنزه",
+                        hobbyMode: "وضع الهواية",
+                    },
+                    values: {
+                        prestasiAkademikValue: "المرتبة الأولى على مستوى المدرسة الابتدائية",
+                        prestasiNonAkademikValue: "المركز الأول في مسابقة التلوين، المركز الأول في مسابقة الخطابة، المركز الثاني في مسابقة السرد القصصي، المركز الأول في مسابقة قراءة دستور UUD، الأكثر نشاطًا في حزب الاستعداد",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 ساعة",
+                        averageHoursValue: "20.43 ساعة",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "الاستماع إلى الموسيقى",
+                    }
+                },
+                footer: {
+                    note: "المعرفة هي أفضل زاد للمستقبل",
+                    signature: "–كانتيكا"
+                }
+            },
+            jw: {
+                fullName: "ꦕꦤ꧀ꦠꦶꦏꦄꦮꦸꦭꦶꦪꦄꦤꦶꦤ꧀ꦢꦶꦠ",
+                studentInfo: "ꦱꦶꦱ꧀ꦮꦶꦱ꧀ꦩ꧀ꦏ꧀ꦩꦄ'ꦫꦶꦥ꧀ꦤꦸꦠꦶꦂꦠ",
+                sections: {
+                    biodata: "ꦧꦶꦪꦺꦴꦢꦠꦥꦿꦶꦧꦢꦶ",
+                    education: "ꦥꦼꦤ꧀ꦝꦶꦝꦶꦏꦤ꧀",
+                    skills: "ꦏꦠꦿꦩ꧀ꦥꦶꦭꦤ꧀",
+                    experience: "ꦫꦶꦮꦪꦠ꧀ꦈꦫꦶꦥ꧀꧈ꦥꦔꦭꦩꦤ꧀",
+                    achievement: "ꦥꦿꦼꦱ꧀ꦠꦱꦶ",
+                    dailyStatistics: "ꦱ꧀ꦠꦠꦶꦱ꧀ꦠꦶꦏ꧀ꦏꦒꦶꦪꦠꦤ꧀ꦱꦧꦼꦤ꧀ꦢꦶꦤ (ꦢꦶꦤꦄꦤ꧀)",
+                    weeklyStatistics: "ꦱ꧀ꦠꦠꦶꦱ꧀ꦠꦶꦏ꧀ꦏꦒꦶꦪꦠꦤ꧀ꦱꦧꦼꦤ꧀ꦢꦶꦤ (ꦩꦶꦁꦒꦺꦴꦤ꧀)",
+                    hobby: "ꦲꦺꦴꦧꦶ",
+                    motto: "ꦩꦺꦴꦠ꧀ꦠꦺꦴ",
+                    interest: "ꦏꦱꦼꦤꦼꦔꦤ꧀",
+                    future: "ꦥꦔꦫꦼꦥ꧀ꦄꦫꦼꦥ꧀ꦭꦤ꧀ꦒꦼꦒꦪꦸꦲꦤ꧀ꦩꦱꦢꦼꦥꦤ꧀",
+                    dataTable: "ꦠꦧꦼꦭ꧀ꦢꦠ",
+                },
+                biodata: {
+                    name: "ꦄꦱ꧀ꦩ",
+                    dob: "ꦥꦁꦒꦺꦴꦤꦤ꧀, ꦠꦁꦒꦭ꧀ꦭꦻꦂ",
+                    address: "ꦄꦭꦩꦠ꧀",
+                    gender: "ꦗꦶꦤꦶꦱ꧀ꦏꦼꦭꦩꦶꦤ꧀",
+                    religion: "ꦄꦒꦩ",
+                    nationality: "ꦏꦼꦮꦂꦒꦤꦒꦫꦄꦤ꧀",
+                    status: "ꦱ꧀ꦠꦠꦸꦱ꧀",
+                    email: "ꦌꦩꦻꦭ꧀",
+                    phone: "ꦤꦺꦴꦩꦺꦂꦠꦶꦭ꧀ꦥꦸꦤ꧀",
+                    nameValue: "ꦕꦤ꧀ꦠꦶꦏꦄꦮꦸꦭꦶꦪꦄꦤꦶꦤ꧀ꦢꦶꦠ",
+                    dobValue: "ꦥꦼꦏꦭꦺꦴꦁꦔꦤ꧀, 12 ꦄꦒꦸꦱ꧀ꦠꦸꦱ꧀2009",
+                    addressValue: "ꦢꦼꦱꦢꦢꦶꦫꦺꦗꦺꦴ, ꦢꦸꦏꦸꦃꦒꦤ꧀ꦢꦸꦭꦺꦴꦂ, ꦫ꧀ꦠ01 ꦫ꧀ꦮ05, ꦠꦶꦂꦠ, ꦥꦼꦏꦭꦺꦴꦁꦔꦤ꧀",
+                    genderValue: "ꦮꦢꦺꦴꦤ꧀",
+                    religionValue: "ꦆꦱ꧀ꦭꦩ꧀",
+                    nationalityValue: "ꦆꦤ꧀ꦢꦺꦴꦤꦺꦱꦶꦪ",
+                    statusValue: "ꦱꦶꦱ꧀ꦮ",
+                    emailValue: "cantikapkl815@gmail.com",
+                    phoneValue: "085694156563"
+                },
+                education: [
+                    "SDN 01 Dadirejo (2015-2021)",
+                    "SMPN 1 Tirto (2021-2024)",
+                    "SMK Ma'arif NU Tirto (2024)"
+                ],
+                skills: [
+                    "Duwe katrampilan ndesain grafis nganggo canva",
+                    "Masak",
+                    "Instalasi Debian"
+                ],
+                experience: [
+                    "Melu ekstrakurikuler tari",
+                    "Melu studytour menyang Bandung nalika kelas 8",
+                    "Melu ekstrakurikuler basket"
+                ],
+                achievement: [
+                    "Juara 1 Lomba Maca UUD tingkat kecamatan",
+                    "Juara 2 Lomba Crita tingkat kabupaten Pekalongan",
+                    "Juara 2 Lomba khitobah tingkat kecamatan",
+                    "Juara 1 Lomba ngewarnai gambar tingkat kecamatan",
+                    "Paling giat 1 Lomba pesta siaga tingkat kecamatan",
+                    "Juara harapan 3 Lomba Fashion show"
+                ],
+                hobby: [
+                    "Masak",
+                    "Nglangi",
+                    "Ngrungokake Musik",
+                    "Jalan-jalan"
+                ],
+                motto: "Dadia versi paling apik saka awakmu dhewe",
+                interest: [
+                    "Kasenengan ing bidang desain grafis: ngedit gambar, poster, ngedit video",
+                    "Kasenengan ing bidang teknologi: seneng sinau babagan komputer, internet, lan jaringan"
+                ],
+                future: {
+                    hope: "Neruskake pendhidhikan menyang perguruan tinggi.",
+                    ambition: "Gegayuhan: Dhokter."
+                },
+                dataTable: {
+                    title: "Tabel Data",
+                    headerCategory: "Kategori",
+                    headerDetail: "Rincian",
+                    rows: {
+                        prestasi: "Prestasi",
+                        prestasiAkademik: "Prestasi Akademik",
+                        prestasiNonAkademik: "Prestasi Non-Akademik",
+                        jumlahPrestasi: "Jumlah Prestasi",
+                        akademikCount: "Akademik",
+                        nonAkademikCount: "Non-akademik",
+                        presentasiAkademik: "Persentase Prestasi Akademik",
+                        dailyStatistics: "Statistik Kagiyatan Saben Dina (Saben Minggu)",
+                        totalHours: "Total kagiyatan saben minggu",
+                        averageHours: "Rata-rata saben dina",
+                        hobbyBreakdown: "Rincian Hobi",
+                        cooking: "Masak",
+                        listening: "Ngrungokake Musik",
+                        swimming: "Nglangi",
+                        traveling: "Jalan-jalan",
+                        hobbyMode: "Modus Hobi",
+                    },
+                    values: {
+                        prestasiAkademikValue: "Peringkat 1 tingkat SD",
+                        prestasiNonAkademikValue: "Juara 1 Lomba Ngewarnai gambar, Juara 1 lomba khitobah, Juara 2 lomba crita, Juara 1 lomba maca UUD, Paling Giat 1 Pesta Siaga",
+                        jumlahPrestasiValue: "2",
+                        akademikCountValue: "1",
+                        nonAkademikCountValue: "5",
+                        presentasiAkademikValue: "50%",
+                        totalHoursValue: "143 jam",
+                        averageHoursValue: "20.43 jam",
+                        cookingValue: "25%",
+                        listeningValue: "30%",
+                        swimmingValue: "20%",
+                        travelingValue: "25%",
+                        hobbyModeValue: "Ngrungokake Musik",
+                    }
+                },
+                footer: {
+                    note: "Ngilmu iku bekal paling apik kanggo masa depan",
+                    signature: "–Cantika"
+                }
+            }
+        };
+
+        let dailyActivityChart, hobbyChart, weeklyActivityBarChart;
+
+        function updateContent(lang) {
+            const data = translations[lang];
+
+            // Update Header
+            document.getElementById('full-name').textContent = data.fullName;
+            document.getElementById('student-info').textContent = data.studentInfo;
+            document.querySelectorAll('.language-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`[onclick="changeLanguage('${lang}')"]`).classList.add('active');
+
+            // Update Section Titles
+            document.querySelector('#biodata-section h2').textContent = data.sections.biodata;
+            document.querySelector('#education-section h2').textContent = data.sections.education;
+            document.querySelector('#skills-section h2').textContent = data.sections.skills;
+            document.querySelector('#experience-section h2').textContent = data.sections.experience;
+            document.querySelector('#achievement-section h2').textContent = data.sections.achievement;
+            document.querySelector('#statistics-section h2').textContent = data.sections.dailyStatistics;
+            document.querySelector('#weekly-stats-section h2').textContent = data.sections.weeklyStatistics;
+            document.querySelector('#hobby-section h2').textContent = data.sections.hobby;
+            document.querySelector('#motto-section h2').textContent = data.sections.motto;
+            document.querySelector('#interest-section h2').textContent = data.sections.interest;
+            document.querySelector('#future-section h2').textContent = data.sections.future;
+            document.querySelector('#data-table-section h2').textContent = data.sections.dataTable;
+
+            // Update Biodata
+            const biodataContent = document.getElementById('biodata-content');
+            biodataContent.innerHTML = `
+                <p><b>${data.biodata.name}:</b> ${data.biodata.nameValue}</p>
+                <p><b>${data.biodata.dob}:</b> ${data.biodata.dobValue}</p>
+                <p><b>${data.biodata.address}:</b> ${data.biodata.addressValue}</p>
+                <p><b>${data.biodata.gender}:</b> ${data.biodata.genderValue}</p>
+                <p><b>${data.biodata.religion}:</b> ${data.biodata.religionValue}</p>
+                <p><b>${data.biodata.nationality}:</b> ${data.biodata.nationalityValue}</p>
+                <p><b>${data.biodata.status}:</b> ${data.biodata.statusValue}</p>
+                <p><b>${data.biodata.email}:</b> ${data.biodata.emailValue}</p>
+                <p><b>${data.biodata.phone}:</b> ${data.biodata.phoneValue}</p>
+            `;
+
+            // Update lists
+            document.getElementById('education-list').innerHTML = data.education.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('skills-list').innerHTML = data.skills.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('experience-list').innerHTML = data.experience.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('achievement-list').innerHTML = data.achievement.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('hobby-list').innerHTML = data.hobby.map(item => `<li>${item}</li>`).join('');
+            document.getElementById('interest-list').innerHTML = data.interest.map(item => `<li>${item}</li>`).join('');
+
+            // Update Motto and Future
+            document.getElementById('motto-text').textContent = `"${data.motto}"`;
+            document.getElementById('future-hope').textContent = data.future.hope;
+            document.getElementById('ambition').textContent = data.future.ambition;
+
+            // Update Data Table
+            const tableBody = document.getElementById('data-table-body');
+            tableBody.innerHTML = `
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.prestasiAkademik}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.prestasiAkademikValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.prestasiNonAkademik}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.prestasiNonAkademikValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.jumlahPrestasi}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.jumlahPrestasiValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.akademikCount}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.akademikCountValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.nonAkademikCount}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.nonAkademikCountValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.presentasiAkademik}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.presentasiAkademikValue}</td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td class="py-3 px-4 font-semibold">${data.dataTable.rows.dailyStatistics}</td>
+                    <td class="py-3 px-4"></td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.totalHours}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.totalHoursValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.averageHours}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.averageHoursValue}</td>
+                </tr>
+                <tr class="bg-gray-50">
+                    <td class="py-3 px-4 font-semibold">${data.dataTable.rows.hobbyBreakdown}</td>
+                    <td class="py-3 px-4"></td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.cooking}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.cookingValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.listening}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.listeningValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.swimming}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.swimmingValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.traveling}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.travelingValue}</td>
+                </tr>
+                <tr>
+                    <td class="border-b py-3 px-4 font-semibold">${data.dataTable.rows.hobbyMode}</td>
+                    <td class="border-b py-3 px-4">${data.dataTable.values.hobbyModeValue}</td>
+                </tr>
+            `;
+            
+            // Update Footer
+            document.getElementById('footer-note').textContent = data.footer.note;
+            document.getElementById('footer-signature').textContent = data.footer.signature;
+        }
+
+        // Fungsi untuk menginisialisasi chart
+        function initializeCharts() {
+            // Chart 1: Daily Activities Doughnut Chart
+            const dailyActivityCtx = document.getElementById('dailyActivityChart').getContext('2d');
+            if (dailyActivityChart) dailyActivityChart.destroy();
+            dailyActivityChart = new Chart(dailyActivityCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Tidur (8 jam)', 'Sekolah (8 jam)', 'Belajar Mandiri (2 jam)', 'Hobi (3 jam)', 'Membersihkan Rumah (1 jam)', 'Lain-lain (4 jam)'],
+                    datasets: [{
+                        data: [8, 8, 2, 3, 1, 4],
+                        backgroundColor: [
+                            '#f48fb1', '#f06292', '#e91e63', '#d81b60', '#ad1457', '#880e4f'
+                        ],
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: { family: 'Inter' }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Statistik Kegiatan Sehari-hari (Harian)',
+                            font: { size: 18, family: 'Inter', weight: 'bold' },
+                            color: '#d81b60'
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Hobbies Pie Chart
+            const hobbyCtx = document.getElementById('hobbyChart').getContext('2d');
+            if (hobbyChart) hobbyChart.destroy();
+            hobbyChart = new Chart(hobbyCtx, {
+                type: 'pie',
+                data: {
+                    labels: ['Memasak (25%)', 'Mendengar Musik (30%)', 'Berenang (20%)', 'Jalan-jalan (25%)'],
+                    datasets: [{
+                        data: [25, 30, 20, 25],
+                        backgroundColor: [
+                            '#f8c0d3', '#f48fb1', '#f06292', '#e91e63'
+                        ],
+                        hoverOffset: 15
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { font: { family: 'Inter' } }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Rincian Hobi',
+                            font: { size: 18, family: 'Inter', weight: 'bold' },
+                            color: '#d81b60'
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Weekly Activities Bar Chart
+            const weeklyActivityCtx = document.getElementById('weeklyActivityBarChart').getContext('2d');
+            if (weeklyActivityBarChart) weeklyActivityBarChart.destroy();
+            weeklyActivityBarChart = new Chart(weeklyActivityCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Tidur', 'Sekolah', 'Belajar Mandiri', 'Hobi', 'Membersihkan Rumah', 'Lain-lain'],
+                    datasets: [{
+                        label: 'Total Jam per Minggu',
+                        data: [56, 30, 10, 12, 7, 28],
+                        backgroundColor: '#d81b60',
+                        borderColor: '#ad1457',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        title: {
+                            display: true,
+                            text: 'Statistik Kegiatan Sehari-hari (Mingguan)',
+                            font: { size: 18, family: 'Inter', weight: 'bold' },
+                            color: '#d81b60'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Jumlah Jam',
+                                font: { family: 'Inter' }
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Kegiatan',
+                                font: { family: 'Inter' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function changeLanguage(lang) {
+            updateContent(lang);
+            initializeCharts();
+        }
+
+        // Initial load
+        window.onload = () => {
+            changeLanguage('id');
+        };
+    </script>
+</body>
+</html>
